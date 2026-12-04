@@ -1,0 +1,3 @@
+# Students' own work (the folder itself is kept by my_work/.gitkeep)
+my_work/*
+!my_work/.gitkeep
