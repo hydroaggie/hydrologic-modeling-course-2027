@@ -2,6 +2,11 @@
     "name": "Hydrologic Modeling 2027 (ATS)",
     "image": "pshuai/jupyter-ats-amd64:latest",
     "remoteUser": "amanzi_user",
+    "features": {
+        "ghcr.io/devcontainers/features/sshd:1": {
+            "version": "latest"
+        }
+    },
     "hostRequirements": {
         "cpus": 4
     },
