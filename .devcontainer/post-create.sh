@@ -14,3 +14,8 @@ python3 -m pip install --user --no-cache-dir "git+https://github.com/ecoon/ats_i
 
 # Jupyter kernel that VS Code notebooks pick up.
 python3 -m ipykernel install --user --name ats --display-name "Python (ATS)"
+
+# Make the ATS analysis utilities (ats_xdmf, parse_ats, ...) importable from
+# any Python process, including notebook kernels.
+echo "${ATS_SRC_DIR:-/home/amanzi_user/amanzi/src/physics/ats}/tools/utils" \
+    > "$(python3 -m site --user-site)/ats_tools_utils.pth"
