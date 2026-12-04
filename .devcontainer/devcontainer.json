@@ -22,5 +22,9 @@
             ]
         }
     },
-    "postCreateCommand": "python3 -m pip install --user ipykernel && python3 -m ipykernel install --user --name ats --display-name \"Python (ATS)\""
+    "postCreateCommand": "bash .devcontainer/post-create.sh",
+    "remoteEnv": {
+        "PATH": "/home/amanzi_user/.local/bin:${containerEnv:PATH}",
+        "PYTHONPATH": "/home/amanzi_user/amanzi/src/physics/ats/tools/utils"
+    }
 }
