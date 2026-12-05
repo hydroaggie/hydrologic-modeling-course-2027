@@ -1,7 +1,7 @@
 {
     "name": "Hydrologic Modeling 2027 (ATS)",
-    "image": "pshuai/jupyter-ats-amd64:latest",
-    "remoteUser": "amanzi_user",
+    "image": "pshuai/modeling-course:ats-1.6.0",
+    "remoteUser": "ats_sc_user",
     "features": {
         "ghcr.io/devcontainers/features/sshd:1": {
             "version": "latest"
@@ -15,6 +15,9 @@
     },
     "customizations": {
         "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "/opt/conda/bin/python"
+            },
             "extensions": [
                 "ms-python.python",
                 "ms-python.vscode-pylance",
@@ -22,8 +25,5 @@
             ]
         }
     },
-    "postCreateCommand": "bash .devcontainer/post-create.sh",
-    "remoteEnv": {
-        "PATH": "/home/amanzi_user/.local/bin:${containerEnv:PATH}"
-    }
+    "postCreateCommand": "bash .devcontainer/post-create.sh"
 }

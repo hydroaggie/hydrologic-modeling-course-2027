@@ -1,21 +1,22 @@
 #!/bin/bash
 # Runs once after the Codespace is created.
-# The pshuai/jupyter-ats-amd64 image has ATS, Jupyter, numpy and h5py, but not
-# the plotting/analysis packages or the ATS Python tools, so install them here.
+# pshuai/modeling-course:ats-1.6.0 (a copy of metsi/ats-short-course:2025-ats-latest)
+# has ATS 1.6, MPICH, and conda Python in /opt/conda with numpy, scipy, pandas,
+# h5py, netCDF4, matplotlib, JupyterLab and modvis.  Add the few extra
+# packages and the ATS Python tools used in class.
 set -euo pipefail
 
-python3 -m pip install --user --no-cache-dir \
-    matplotlib scipy pandas xarray netCDF4 natsort hydroeval ipykernel
+python -m pip install --no-cache-dir xarray natsort hydroeval ipykernel
 
 # ATS input-file tools: amanzi_xml ships with the Amanzi source in the image;
 # ats_input_spec comes from GitHub.
-python3 -m pip install --user --no-cache-dir -e "${AMANZI_SRC_DIR:-/home/amanzi_user/amanzi}/tools/amanzi_xml"
-python3 -m pip install --user --no-cache-dir "git+https://github.com/ecoon/ats_input_spec.git"
-
-# Jupyter kernel that VS Code notebooks pick up.
-python3 -m ipykernel install --user --name ats --display-name "Python (ATS)"
+python -m pip install --no-cache-dir -e "${AMANZI_SRC_DIR:-$HOME/amanzi}/tools/amanzi_xml"
+python -m pip install --no-cache-dir "git+https://github.com/ecoon/ats_input_spec.git"
 
 # Make the ATS analysis utilities (ats_xdmf, parse_ats, ...) importable from
 # any Python process, including notebook kernels.
-echo "${ATS_SRC_DIR:-/home/amanzi_user/amanzi/src/physics/ats}/tools/utils" \
-    > "$(python3 -m site --user-site)/ats_tools_utils.pth"
+echo "${ATS_SRC_DIR:-$HOME/amanzi/src/physics/ats}/tools/utils" \
+    > "$(python -c 'import site; print(site.getsitepackages()[0])')/ats_tools_utils.pth"
+
+# Jupyter kernel that VS Code notebooks pick up.
+python -m ipykernel install --user --name ats --display-name "Python (ATS)"
