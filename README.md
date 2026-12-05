@@ -67,10 +67,20 @@ cd /workspaces/hydrologic-modeling-course-2027 && git pull
 
 ### What is installed
 
-- ATS 1.5.2 (Amanzi 1.6-dev), on the `PATH` as `ats`, with MPICH (`mpiexec`)
-- Python with Jupyter, `numpy`, `scipy`, `pandas`, `xarray`, `h5py`,
-  `netCDF4`, `matplotlib`, `amanzi_xml`, `ats_input_spec`, and the ATS
-  analysis utilities (`ats_xdmf`, `parse_ats`, ...)
+- ATS 1.6.0 (with geochemistry, PFLOTRAN and CrunchTope), on the `PATH` as
+  `ats`, with MPICH (`mpiexec`)
+- Conda Python (`/opt/conda`) with Jupyter, `numpy`, `scipy`, `pandas`,
+  `geopandas`, `xarray`, `h5py`, `netCDF4`, `matplotlib`, `modvis`,
+  `amanzi_xml`, `ats_input_spec`, and the ATS analysis utilities
+  (`ats_xdmf`, `parse_ats`, ...)
 
-The setup is in [`.devcontainer/`](.devcontainer/).  It uses the prebuilt
-Docker image `pshuai/jupyter-ats-amd64`.
+The setup is in [`.devcontainer/`](.devcontainer/).  It uses the Docker image
+`pshuai/modeling-course:ats-1.6.0` (amd64 and arm64), a copy of the ATS short
+course image `metsi/ats-short-course:2025-ats-latest`.  To run the same
+environment on your own computer with Docker:
+
+```bash
+docker run -it --rm -p 8888:8888 -v "$PWD":/home/ats_sc_user/work pshuai/modeling-course:ats-1.6.0
+```
+
+then open http://localhost:8888 in a browser.
