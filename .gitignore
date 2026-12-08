@@ -4,3 +4,4 @@ my_work/*
 
 # ATS runs made from the notebooks (utils/ats_run.py)
 runs/
+__pycache__/
