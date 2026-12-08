@@ -27,10 +27,22 @@ in the **Explorer** panel on the left and a terminal at the bottom.
 
 ### 2. Run ATS and notebooks
 
-- In the terminal, run ATS with `ats --xml_file=my_input.xml`, or in parallel
-  with `mpiexec -n 4 ats --xml_file=my_input.xml`.
 - To use a notebook, open the `.ipynb` file, click **Select Kernel** in the
   top right, and choose **Python (ATS)**.
+- The example notebooks run ATS themselves, using the helper in
+  [`utils/ats_run.py`](utils/ats_run.py): load an input file, change a
+  parameter, run ATS in its own folder under `runs/`, and plot the results.
+
+  ```python
+  import ats_run
+  model = ats_run.load("column.xml")
+  ats_run.set_param(model, ["permeability", "value"], 1e-13)
+  ats_run.run_ats(model, "runs/low_K")
+  ```
+
+  Git ignores the `runs/` folders.
+- You can also run ATS in the terminal with `ats --xml_file=my_input.xml`, or
+  in parallel with `mpiexec -n 4 ats --xml_file=my_input.xml`.
 
 ### 3. Where to put your work
 

@@ -1,3 +1,6 @@
 # Students' own work (the folder itself is kept by my_work/.gitkeep)
 my_work/*
 !my_work/.gitkeep
+
+# ATS runs made from the notebooks (utils/ats_run.py)
+runs/
