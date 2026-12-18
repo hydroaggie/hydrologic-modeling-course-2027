@@ -6,7 +6,11 @@
 # packages and the ATS Python tools used in class.
 set -euo pipefail
 
-python -m pip install --no-cache-dir xarray natsort hydroeval ipykernel
+python -m pip install --no-cache-dir xarray natsort hydroeval ipykernel ipywidgets
+
+# Latest ModVis from GitHub main, for features newer than the copy in the
+# image (e.g. modvis.interactive.interactive_column).
+python -m pip install --no-cache-dir --force-reinstall --no-deps "git+https://github.com/pinshuai/modvis.git@main"
 
 # ATS input-file tools: amanzi_xml ships with the Amanzi source in the image;
 # ats_input_spec comes from GitHub.
