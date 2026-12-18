@@ -2,8 +2,6 @@
 
 Course repo for CEE 5450/6450 Hydrologic Modeling
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/hydroaggie/hydrologic-modeling-course-2027)
-
 ## Running the course in GitHub Codespaces
 
 A Codespace is a computer in the cloud that runs VS Code in your web browser.
@@ -15,10 +13,9 @@ a GitHub account and a web browser (Chrome, Edge or Firefox work best).
 ### 1. Launch a Codespace
 
 1. Sign in to GitHub.
-2. Click the **Open in GitHub Codespaces** button above.  Or, on this
-   repository's GitHub page, click the green **Code** button, open the
-   **Codespaces** tab, and click **Create codespace on main**.
-3. Leave the defaults and click **Create codespace**.
+2. On this repository's GitHub page, click the green **Code** button, open
+   the **Codespaces** tab, and click **Create codespace on main**.
+3. Leave the defaults if asked, and wait for the Codespace to be created.
 4. Wait a few minutes for it to start.  After the first launch, reopening the
    same Codespace takes under a minute.
 
