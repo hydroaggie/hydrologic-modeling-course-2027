@@ -16,7 +16,8 @@
     "customizations": {
         "vscode": {
             "settings": {
-                "python.defaultInterpreterPath": "/opt/conda/bin/python"
+                "python.defaultInterpreterPath": "/opt/conda/bin/python",
+                "jupyter.notebookFileRoot": "${fileDirname}"
             },
             "extensions": [
                 "ms-python.python",

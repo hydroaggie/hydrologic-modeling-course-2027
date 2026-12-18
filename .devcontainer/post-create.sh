@@ -22,5 +22,11 @@ python -m pip install --no-cache-dir "git+https://github.com/ecoon/ats_input_spe
 echo "${ATS_SRC_DIR:-$HOME/amanzi/src/physics/ats}/tools/utils" \
     > "$(python -c 'import site; print(site.getsitepackages()[0])')/ats_tools_utils.pth"
 
+# Same for the course helpers in utils/ (ats_run), so notebooks import them
+# whatever the kernel's working directory is.  postCreateCommand runs from the
+# repository root.
+echo "$(pwd)/utils" \
+    > "$(python -c 'import site; print(site.getsitepackages()[0])')/course_utils.pth"
+
 # Jupyter kernel that VS Code notebooks pick up.
 python -m ipykernel install --user --name ats --display-name "Python (ATS)"
